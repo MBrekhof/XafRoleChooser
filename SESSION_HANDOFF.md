@@ -12,7 +12,8 @@ first view shown after logon; the selection takes effect immediately (no restart
 remembered per user until logout.
 
 **Phase: implementation complete on Blazor + WinForms; 13/13 Playwright E2E tests pass on
-.NET 10 / DevExpress 26.1.4 / EF Core 10 (upgraded 2026-08-26 for WLNCentral parity).**
+.NET 10 / DevExpress 26.2.3 / EF Core 10 (DX-262, 2026-12-25).** Warm the server up first (open the login page and log in once): right
+after a cold start the first login test types the user name before the page is interactive and fails.
 RC-007 (WinForms checkbox multi-select) is coded (`1c90494`) but **not yet runtime-verified on
 WinForms** — deferred by decision on 2026-08-26; card #1190 sits in Review until that is done.
 RC-008 (XafNavigationHub follow-ups): b) done 2026-08-26 — `SessionRolesApplied` is now raised on
@@ -28,20 +29,20 @@ on the OK HWND works, `WM_LBUTTONDOWN/UP` posted to the grid HWND is the next th
 (HWNDs via EnumChildWindows; the hex→IntPtr parse in the scratch script was wrong). Or just do it
 by hand from VS. Card #1190 stays in Review until that is seen.
 
-## Platform (since 2026-08-26)
+## Platform (since 2026-12-25)
 
-- **net10.0, DevExpress 26.1.4, EF Core 10.0.11** — matches WLNCentral, which will consume the
-  module again. DevExpress assemblies are version-named (`DevExpress.ExpressApp.v26.1.dll`), so
-  the module must always be built against the consumer's XAF major/minor.
+- **net10.0, DevExpress 26.2.3, EF Core 10.0.16**, Roslyn 5.6.0, SqlClient 6.1.8 (DX-262). No code
+  change was needed. WLNCentral is still on 26.1.6; it carries its own copy of the module
+  (`WLNCentral.RoleChooser`), so it is not affected. DevExpress assemblies are version-named
+  (`DevExpress.ExpressApp.v26.2.dll`), so the module must always be built against the consumer's
+  XAF major/minor.
 - 26.1 breaking changes handled in the **demo apps only** (the module needed no code change):
   `WinApplication.UseOldTemplates` was removed (line deleted); password hashing switched to
   SHA512/600K under `CompatibilityMode.Latest`, so both `PasswordCryptographer.UseSHA1_20K` and
   `UseSHA512_600K` are enabled in each `Program.cs` — pre-upgrade demo DBs keep logging in.
   A consuming app must make the same choice for its own users.
-- **XafNavigationHub** (the other consumer) is still on net8.0 / 25.2.5. Its unmerged
-  `rolechooser` branch project-references this module and will not build until the Hub upgrades;
-  Hub `main` has no RoleChooser reference and is unaffected. Hub upgrade + rebase is Hub-side
-  work (its board: BUILD-001). .NET 8 is EOL 2026-11-10, so the Hub has to move anyway.
+- **XafNavigationHub** (the other consumer): its unmerged `rolechooser` branch project-references
+  this module, so both repos move together (Hub card DX-262). Decoupling is Hub card BUILD-001.
 - **Playwright suite is order-sensitive by design of the sticky store**: every fixture has a
   `[TearDown]` that cancels an open chooser and logs off (`MainPage.ResetSessionAsync`), because
   only Log Off clears `RoleSelectionStore`. Without it the first selecting test suppresses the

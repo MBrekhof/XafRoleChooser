@@ -2,7 +2,7 @@
 
 **A reusable DevExpress XAF module that lets users choose which roles are active after login.**
 
-Built with .NET 10 | DevExpress XAF v26.1 | EF Core 10 | SQL Server
+Built with .NET 10 | DevExpress XAF v26.2 | EF Core 10 | SQL Server
 
 ![RoleChooser Flow — role selection happens once, right after login](docs/rolechooser-flow.png)
 
@@ -260,7 +260,7 @@ The active-role selection is a **login-time** choice, remembered **server-side, 
 ## Requirements
 
 - **.NET 10.0** (the module targets net10.0)
-- **DevExpress XAF v26.1.4** (EF Core data access provider). DevExpress assemblies are version-named (`DevExpress.ExpressApp.v26.1.dll`), so a consuming app must reference the **same** XAF major/minor as this module — rebuild the module against your version if it differs.
+- **DevExpress XAF v26.2.3** (EF Core data access provider). DevExpress assemblies are version-named (`DevExpress.ExpressApp.v26.2.dll`), so a consuming app must reference the **same** XAF major/minor as this module — rebuild the module against your version if it differs.
 - **SQL Server** — LocalDB, Docker, or a remote instance
 - **`PermissionsReloadMode.NoCache`** — this is the default in XAF. The module will warn at startup if a different mode is detected.
 

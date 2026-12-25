@@ -6,9 +6,9 @@
     <RootNamespace>RoleChooser</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp" Version="26.1.4" />
-    <PackageReference Include="DevExpress.ExpressApp.EFCore" Version="26.1.4" />
-    <PackageReference Include="DevExpress.ExpressApp.Security" Version="26.1.4" />
-    <PackageReference Include="DevExpress.Persistent.BaseImpl.EFCore" Version="26.1.4" />
+    <PackageReference Include="DevExpress.ExpressApp" Version="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.EFCore" Version="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Security" Version="26.2.3" />
+    <PackageReference Include="DevExpress.Persistent.BaseImpl.EFCore" Version="26.2.3" />
   </ItemGroup>
 </Project>
